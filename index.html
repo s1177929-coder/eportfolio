@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAI YIFEI · AI素养与就业准备度关系研究 ePortfolio</title>
+<meta name="description" content="Future-Ready ePortfolio：CAI YIFEI（ETWF）的个人数字化反思作品集，研究大学生AI素养与就业准备度关系，融合前沿科技剖析、员工福祉创新设计与结构化反思。">
+<style>
+  :root{
+    --bg:#FBF9F4;--bg2:#F1EDE3;
+    --surface:#FFFFFF;--surface2:#F7F5EF;
+    --ink:#1F2421;--ink-soft:#4A4F4B;--ink-mute:#8A8D87;
+    --line:#E4E0D5;--line2:#EDEAE1;
+    --sun:#243B53;--sun2:#4A6582;--amber:#D8D3C7;
+    --orange:#3A566F;--green:#4A6582;--sky:#8AA0B4;--pink:#B4863F;
+    --grad:linear-gradient(100deg,#243B53,#35526F);
+    --grad2:linear-gradient(135deg,#243B53,#35526F);
+    --grad-g:linear-gradient(135deg,#4A6582,#8AA0B4);
+    --shadow:0 2px 12px rgba(31,36,33,.06);
+    --shadow-sm:0 1px 6px rgba(31,36,33,.05);
+    --radius:3px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,h5,.brand,.sec-head h2,.sub-title,.cover h1,.toc-head h3,.next-btn .nb-text b{font-family:"Songti SC","Noto Serif SC",STSong,Georgia,"Times New Roman",serif;letter-spacing:.4px}
+  ::selection{background:rgba(36,59,83,.18);color:#1F2421}
+  a{color:inherit}
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--sun);width:0;z-index:130}
+
+  /* ===== NAV ===== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:110;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,5vw,60px);background:rgba(251,249,244,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+  .brand .logo{width:30px;height:30px;border-radius:3px;background:var(--sun);display:grid;place-items:center}
+  .brand .logo svg{width:19px;height:19px}
+  .navlinks{display:flex;gap:2px;flex-wrap:wrap}
+  .navlinks a{color:var(--ink-soft);text-decoration:none;font-size:12.5px;padding:7px 12px;border-radius:3px;transition:.25s;white-space:nowrap}
+  .navlinks a:hover,.navlinks a.active{color:var(--sun);background:rgba(36,59,83,.08)}
+  .nav-right{display:flex;gap:8px;align-items:center}
+  .btn-ghost{font:inherit;font-size:12px;padding:8px 13px;border:1px solid var(--line);border-radius:3px;color:var(--ink-soft);background:#fff;cursor:pointer;transition:.25s;white-space:nowrap}
+  .btn-ghost:hover{border-color:var(--sun);color:var(--sun)}
+  .btn-toc{background:var(--sun);color:#fff!important;border:0;font-weight:600}
+  @media(max-width:960px){.navlinks{display:none}}
+
+  /* ===== EDITORIAL COVER ===== */
+  .sf-svg{display:block}
+  .cover{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--bg)}
+  .cover::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+  .cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:80px 80px;opacity:.55}
+  .glow-blob,#petals,.petal{display:none}
+  .cover-corner{position:absolute;font-size:11px;letter-spacing:1.5px;color:var(--ink-mute);text-transform:uppercase;z-index:5}
+  .cover-corner.tl{top:90px;left:clamp(20px,5vw,60px)}
+  .cover-corner.tr{top:90px;right:clamp(20px,5vw,60px);text-align:right}
+  .cover-inner{position:relative;z-index:6;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center;max-width:1080px;padding:120px 24px 90px;width:100%}
+  @media(max-width:900px){.cover-inner{grid-template-columns:1fr;text-align:center}.cover-comp{order:-1;justify-self:center;width:min(78vw,300px)}}
+  .cover-text{animation:riseIn .85s ease both}
+  .cover-comp{position:relative;width:min(36vw,330px);aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;animation:riseIn .85s .12s ease both}
+  .cover-comp .cc-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .cover-comp .cc-num{font-family:Georgia,serif;font-size:clamp(62px,8vw,104px);line-height:.85;color:var(--sun);font-weight:600}
+  .cover-comp .cc-side{font-size:10px;letter-spacing:2px;color:var(--ink-mute);writing-mode:vertical-rl;text-transform:uppercase;line-height:1.5}
+  .cover-comp .cc-rule{height:1px;background:var(--line);margin:18px 0}
+  .cover-comp .cc-block{width:100%;height:44%;background:var(--sun)}
+  .cover-comp .cc-cap{font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+  @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .cover-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sun);border:1px solid var(--line);padding:7px 14px;border-radius:0;background:transparent}
+  .cover-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--sun)}
+  .cover h1{font-size:clamp(32px,5.2vw,56px);line-height:1.24;margin:24px 0 14px;font-weight:600;letter-spacing:0;color:#1F2421}
+  .cover h1 .grad{color:var(--sun);background:none}
+  .cover .sub-en{font-size:clamp(11px,1.7vw,13px);letter-spacing:4px;text-transform:uppercase;color:var(--ink-mute);margin-bottom:22px;font-weight:600}
+  .cover .desc{font-size:clamp(13.5px,1.8vw,15.5px);color:var(--ink-soft);max-width:570px;margin-bottom:26px}
+  .cover .id-tags{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:30px;justify-content:inherit}
+  .cover .id-tag{font-size:12px;color:var(--ink-soft);border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 0;border-radius:0}
+  .cover .id-tag b{color:var(--sun)}
+  .cover .id-tag.g b{color:var(--green)}
+  .cover .id-tag.p b{color:var(--pink)}
+  .cover-link{font-size:11.5px;color:var(--ink-mute);border-bottom:1px solid var(--line);display:inline-block;padding-bottom:3px;margin:-12px 0 24px;word-break:break-all}
+  .cover-link a{color:var(--sun);text-decoration:none}
+  .cover-link a:hover{text-decoration:underline}
+  .enter-btn{display:inline-flex;align-items:center;gap:12px;font:inherit;font-size:13px;font-weight:600;color:#fff;background:var(--sun);border:0;padding:13px 24px;border-radius:0;cursor:pointer;transition:.25s}
+  .enter-btn:hover{background:#1A2B3F;transform:translateY(-2px)}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:6;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-mute);display:flex;flex-direction:column;align-items:center;gap:7px}
+  .scroll-hint .mouse{width:20px;height:29px;border:1px solid var(--ink-mute);border-radius:10px;position:relative}
+  .scroll-hint .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:2px;height:6px;background:var(--sun);animation:scrollDot 1.8s infinite}
+  @keyframes scrollDot{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:15px}}
+
+  /* ===== LAYOUT ===== */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+  section{padding:110px 0 10px;scroll-margin-top:72px}
+  .sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:20px}
+  .sec-no{flex:none;width:46px;height:46px;border-radius:0;background:var(--sun);display:grid;place-items:center}
+  .sec-no::before{content:attr(data-num);font-family:Georgia,serif;font-size:16px;color:#fff;line-height:1}
+  .sec-no svg{display:none}
+  .sec-head h2{font-size:clamp(21px,3.4vw,30px);line-height:1.35;letter-spacing:-.3px;color:#1F2421}
+  .sec-head .sub{font-size:11px;color:var(--sun);font-weight:600;letter-spacing:1.8px;margin-bottom:4px;text-transform:uppercase}
+  .cilo{display:inline-block;font-size:10.5px;font-weight:600;color:var(--sun);background:transparent;border:1px solid var(--line);padding:2px 8px;border-radius:0;margin-left:8px;vertical-align:middle}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,30px);box-shadow:none;margin-bottom:16px;transition:border-color .3s;position:relative;overflow:hidden}
+  .card:hover{border-color:var(--sun);box-shadow:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:880px){.grid2{grid-template-columns:1fr}}
+
+  /* clickable sub titles */
+  .sub-title{font-size:16px;margin:4px 0 13px;display:flex;align-items:center;gap:10px;color:#1F2421;scroll-margin-top:90px;line-height:1.5;font-weight:600}
+  .sub-title .idx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--sun);border:0;border-bottom:1px solid var(--line);background:transparent;padding:1px 4px;border-radius:0;flex:none}
+  .sub-title .hash{font-size:13px;color:var(--ink-mute);text-decoration:none;opacity:0;transition:.2s;margin-left:auto;flex:none}
+  .sub-title:hover .hash{opacity:1;color:var(--sun)}
+  p.tx{color:var(--ink-soft);font-size:14px;margin-bottom:13px;text-align:justify}
+  p.tx:last-child{margin-bottom:0}
+  strong{color:#1F2421}
+  .hl{color:#243B53;font-weight:600}
+  .hl-g{color:#4A6582;font-weight:600}
+  .quote{border-left:2px solid var(--sun);background:var(--surface2);border-radius:0;padding:14px 18px;font-size:13.4px;color:var(--ink-soft);margin:14px 0}
+  .quote b{color:#1F2421}
+  .quote.g{border-left-color:var(--green);background:var(--surface2)}
+
+  /* profile */
+  .profile{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .avatar{flex:none;width:76px;height:76px;border-radius:0;background:var(--sun);display:grid;place-items:center}
+  .avatar svg{width:40px;height:40px}
+  .who h4{font-size:20px;color:#1F2421}
+  .who .role{color:#243B53;font-weight:700;font-size:12.5px;margin:3px 0 9px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:11px;background:rgba(36,59,83,.08);border:1px solid rgba(36,59,83,.25);color:#243B53;padding:4px 10px;border-radius:3px;font-weight:700}
+  .tag.g{background:rgba(74,101,130,.1);border-color:rgba(74,101,130,.28);color:#4A6582}
+  .tag.p{background:rgba(180,134,63,.1);border-color:rgba(180,134,63,.3);color:#243B53}
+
+  .datalist{list-style:none;display:grid;gap:9px;margin-top:6px}
+  .datalist li{display:flex;gap:12px;align-items:flex-start;font-size:13.4px;color:var(--ink-soft);background:var(--surface2);border:1px solid var(--line2);border-radius:5px;padding:11px 13px}
+  .datalist li b{color:#243B53;font-size:12.5px;flex:none;min-width:68px}
+
+  .stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:6px}
+  .stat{background:var(--surface2);border:1px solid var(--line2);border-radius:6px;padding:13px}
+  .stat .num{font-size:21px;font-weight:700;color:var(--sun);line-height:1.3}
+  .stat .lbl{font-size:11px;color:var(--ink-mute);margin-top:3px}
+
+  /* charts */
+  .chart-box{background:var(--surface2);border:1px solid var(--line2);border-radius:0;padding:12px;display:grid;place-items:center}
+  .chart-box svg{width:100%;max-width:400px;height:auto;overflow:visible}
+  .viz-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+  @media(max-width:880px){.viz-wrap{grid-template-columns:1fr}}
+  .legend{display:flex;gap:18px;justify-content:center;margin-top:6px;font-size:12.5px;color:var(--ink-soft);flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .swatch{width:12px;height:12px;border-radius:3px}
+  .toggle{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:0;padding:3px;margin-bottom:14px;flex-wrap:wrap}
+  .toggle button{border:0;background:transparent;font:inherit;font-size:12px;color:var(--ink-mute);padding:7px 13px;border-radius:0;cursor:pointer;transition:.2s}
+  .toggle button.active{background:var(--sun);color:#fff;font-weight:600}
+  .skill-note{font-size:11.8px;color:var(--ink-mute);margin-top:10px;text-align:center}
+
+  .bars{display:grid;gap:11px;margin-top:8px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 38px;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+  @media(max-width:520px){.bar-row{grid-template-columns:92px 1fr 30px}}
+  .bar-track{height:9px;border-radius:0;background:#EDEAE1;overflow:hidden}
+  .bar-fill{height:100%;border-radius:0;background:var(--sun);width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .bar-row:nth-child(2) .bar-fill{background:#35526F}
+  .bar-row:nth-child(3) .bar-fill{background:var(--sun2)}
+  .bar-row:nth-child(4) .bar-fill{background:#8AA0B4}
+  .bar-row:nth-child(5) .bar-fill{background:#A8B7C6}
+  .bar-val{text-align:right;color:var(--sun);font-weight:600;font-family:ui-monospace,monospace}
+
+  /* donut legend rows */
+  .donut-legend{display:grid;gap:9px;margin-top:6px}
+  .dl-row{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-soft)}
+  .dl-row .sw{width:12px;height:12px;border-radius:4px;flex:none}
+  .dl-row b{margin-left:auto;color:#1F2421;font-family:ui-monospace,monospace}
+
+  /* workflow */
+  .flow{display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;align-items:stretch;margin-top:6px}
+  @media(max-width:720px){.flow{grid-template-columns:1fr}.flow-arrow{transform:rotate(90deg)}}
+  .flow-col{background:var(--surface2);border:1px solid var(--line2);border-radius:0;padding:15px}
+  .flow-col.modern{background:#fff;border-color:rgba(36,59,83,.35)}
+  .flow-col h4{font-size:13px;margin-bottom:13px;display:flex;align-items:center;gap:8px;color:#1F2421}
+  .flow-col h4 .pill{font-size:10px;padding:3px 8px;border-radius:6px;background:#E4E0D5;color:var(--ink-mute);font-weight:700}
+  .flow-col.modern h4 .pill{background:rgba(74,101,130,.16);color:#4A6582}
+  .step{display:flex;align-items:center;gap:10px;font-size:12.2px;color:var(--ink-soft);padding:8px 10px;background:#fff;border:1px solid var(--line2);border-radius:0;margin-bottom:8px}
+  .step .ic{width:22px;height:22px;flex:none;border-radius:0;display:grid;place-items:center;font-size:10px;font-weight:600;background:var(--line2);color:var(--ink-mute)}
+  .flow-col.modern .step .ic.human{background:rgba(36,59,83,.16);color:var(--sun)}
+  .flow-col.modern .step .ic.ai{background:rgba(74,101,130,.16);color:var(--green)}
+  .step.up{background:var(--surface2);border-color:var(--line);color:#1F2421}
+  .flow-arrow{display:grid;place-items:center;color:var(--sun);font-size:24px;font-weight:600}
+  .flow-note{font-size:11.2px;color:var(--ink-mute);margin-top:9px}
+  .flow-note.g{color:#4A6582}
+
+  /* case cards with background illustration */
+  .case-card{position:relative;overflow:hidden}
+  .case-card .bg-illu{position:absolute;right:-10px;top:-10px;width:120px;opacity:.13;pointer-events:none}
+  .case-card .case-tag{display:inline-block;font-size:10px;font-weight:600;color:var(--sun);background:rgba(36,59,83,.08);padding:3px 9px;border-radius:0;margin-bottom:8px}
+
+  /* dt process */
+  .dt-process{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+  @media(max-width:720px){.dt-process{grid-template-columns:repeat(2,1fr)}}
+  .dt-step{background:var(--surface2);border:1px solid var(--line2);border-radius:5px;padding:13px 9px;text-align:center;transition:.25s}
+  .dt-step:hover{border-color:var(--sun)}
+  .dt-step .n{font-family:ui-monospace,monospace;font-size:11px;color:#243B53;font-weight:600}
+  .dt-step .t{font-size:12.5px;font-weight:600;margin:5px 0 4px;color:#1F2421}
+  .dt-step .d{font-size:10.5px;color:var(--ink-mute);line-height:1.5}
+
+  /* solution */
+  .solution{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:8px}
+  @media(max-width:720px){.solution{grid-template-columns:1fr}}
+  .sol{background:#fff;border:1px solid var(--line2);border-radius:0;padding:17px;transition:border-color .25s}
+  .sol:hover{border-color:var(--sun)}
+  .sol .ic{width:40px;height:40px;border-radius:0;background:var(--sun);display:grid;place-items:center;font-size:13px;color:#fff;margin-bottom:11px}
+  .sol.g .ic{background:var(--sun2)}
+  .sol.p .ic{background:var(--sky)}
+  .sol h5{font-size:14px;margin-bottom:6px;color:#1F2421}
+  .sol p{font-size:12.4px;color:var(--ink-soft)}
+  .sol .theory{display:inline-block;margin-top:10px;font-size:10px;color:#243B53;background:rgba(36,59,83,.1);padding:3px 8px;border-radius:6px;font-weight:700}
+
+  .env-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:8px}
+  @media(max-width:720px){.env-grid{grid-template-columns:1fr}}
+  .env{background:var(--surface2);border:1px solid var(--line2);border-radius:6px;padding:16px}
+  .env h5{font-size:13.5px;margin-bottom:11px;display:flex;align-items:center;gap:8px;color:#1F2421}
+  .env h5 .dot{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+  .env.g h5 .dot{background:var(--green)}
+  .env ul{list-style:none;display:grid;gap:8px}
+  .env li{font-size:12.2px;color:var(--ink-soft);padding-left:16px;position:relative}
+  .env li::before{content:"▸";position:absolute;left:0;color:var(--sun)}
+  .env.g li::before{color:var(--green)}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+  @media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  .metric{text-align:center;background:var(--surface2);border:1px solid var(--line2);border-radius:5px;padding:12px 6px}
+  .metric .v{font-size:16px;font-weight:700;color:var(--sun)
+  .metric .k{font-size:10.2px;color:var(--ink-mute);margin-top:3px}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:26px;margin-top:6px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .tnode{position:relative;margin-bottom:18px}
+  .tnode::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--sun)}
+  .tnode:nth-child(2)::before{border-color:var(--sun2)}
+  .tnode:nth-child(3)::before{border-color:var(--sky)}
+  .tnode .tph{font-size:11px;font-weight:600;color:#243B53;letter-spacing:1px}
+  .tnode:nth-child(2) .tph{color:#243B53}
+  .tnode:nth-child(3) .tph{color:#4A6582}
+  .tnode h5{font-size:14px;margin:3px 0 6px;color:#1F2421}
+  .tnode p{font-size:12.8px;color:var(--ink-soft)}
+
+  .shifts{display:grid;gap:9px;margin-top:8px}
+  .shift{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--surface2);border:1px solid var(--line2);border-radius:5px;padding:12px 14px}
+  .shift .arw{font-size:11.5px;font-weight:600;color:var(--ink-mute);white-space:nowrap}
+  .shift .arw b{color:#243B53}
+  .shift .arw i{color:#4A6582;font-style:normal}
+  .shift p{font-size:12.4px;color:var(--ink-soft)}
+
+  .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:8px}
+  @media(max-width:720px){.roadmap{grid-template-columns:1fr}}
+  .phase{background:#fff;border:1px solid var(--line2);border-radius:0;padding:17px;border-top:2px solid var(--sun)}
+  .phase:nth-child(2){border-top-color:var(--sun2)}
+  .phase:nth-child(3){border-top-color:var(--sky)}
+  .phase .ph{font-size:10.5px;font-weight:600;color:#243B53;letter-spacing:1px}
+  .phase:nth-child(2) .ph{color:#243B53}
+  .phase:nth-child(3) .ph{color:#4A6582}
+  .phase h5{font-size:14.5px;margin:5px 0 10px;color:#1F2421}
+  .phase ul{list-style:none;display:grid;gap:8px}
+  .phase li{font-size:12.2px;color:var(--ink-soft);padding-left:18px;position:relative}
+  .phase li::before{content:"→";position:absolute;left:0;color:var(--sun);font-weight:600}
+
+  /* declaration */
+  .decl{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,28px)}
+  .decl h3{color:#243B53}
+  .decl ul{list-style:none;display:grid;gap:9px;margin-top:11px}
+  .decl li{font-size:13.2px;color:var(--ink-soft);padding-left:26px;position:relative}
+  .decl li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+  .refs{counter-reset:r;list-style:none;display:grid;gap:8px;margin-top:8px}
+  .refs li{font-size:12.2px;color:var(--ink-mute);padding-left:30px;position:relative;line-height:1.65}
+  .refs li::before{counter-increment:r;content:"[" counter(r) "]";position:absolute;left:0;color:#243B53;font-weight:600;font-size:11.5px}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{font-size:10.5px;padding:5px 11px;border-radius:4px;background:#fff;border:1px solid var(--line);color:var(--ink-soft)}
+  .badge.gr{background:rgba(74,101,130,.1);color:#4A6582;border-color:rgba(74,101,130,.3)}
+  .badge.am{background:rgba(180,134,63,.1);color:#243B53;border-color:rgba(180,134,63,.3)}
+
+  footer{margin-top:44px;padding:34px 0 44px;border-top:1px solid var(--line);text-align:center;color:var(--ink-mute);font-size:12.5px}
+  footer .sig{color:var(--sun);font-weight:600;font-size:16px}
+
+  /* ===== NEXT PAGE BUTTON ===== */
+  .next-wrap{display:flex;justify-content:center;margin:34px 0 10px}
+  .next-btn{display:flex;align-items:center;gap:16px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:0;padding:16px 24px;transition:.3s;min-width:min(100%,460px)}
+  .next-btn:hover{transform:translateY(-2px);border-color:var(--sun)}
+  .next-btn .nb-icon{width:48px;height:48px;border-radius:0;background:var(--sun);display:grid;place-items:center;flex:none}
+  .next-btn .nb-icon svg{width:32px;height:32px}
+  .next-btn .nb-text{display:flex;flex-direction:column;line-height:1.4}
+  .next-btn .nb-text small{font-size:10px;letter-spacing:2px;color:#243B53;font-weight:600;text-transform:uppercase}
+  .next-btn .nb-text b{font-size:14.5px;color:#1F2421}
+  .next-btn .nb-arrow{margin-left:auto;font-size:24px;color:var(--sun);font-weight:700;transition:transform .25s}
+  .next-btn:hover .nb-arrow{transform:translateX(6px)}
+
+  /* ===== TOC ===== */
+  .toc-fab{position:fixed;right:22px;bottom:24px;z-index:120;font:inherit;font-size:13px;font-weight:600;color:#fff;background:var(--sun);border:0;padding:13px 18px;border-radius:0;cursor:pointer;transition:.25s;display:flex;align-items:center;gap:8px}
+  .toc-fab:hover{transform:translateY(-3px)}
+  .toc-overlay{position:fixed;inset:0;background:rgba(31,36,33,.28);backdrop-filter:blur(5px);z-index:140;opacity:0;pointer-events:none;transition:.3s}
+  .toc-overlay.open{opacity:1;pointer-events:auto}
+  .toc-panel{position:fixed;top:0;right:0;bottom:0;width:min(410px,93vw);background:var(--bg);border-left:1px solid var(--line);z-index:150;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:26px 24px 60px}
+  .toc-panel.open{transform:none}
+  .toc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .toc-head h3{font-size:19px;color:var(--sun)}
+  .toc-close{background:#fff;border:1px solid var(--line);color:var(--ink);width:34px;height:34px;border-radius:4px;font-size:20px;cursor:pointer;line-height:1}
+  .toc-group{margin-bottom:18px}
+  .toc-group-title{font-size:11px;font-weight:600;letter-spacing:1.4px;color:#243B53;text-transform:uppercase;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .toc-panel a{display:block;font-size:12.8px;color:var(--ink-soft);text-decoration:none;padding:7px 10px;border-radius:4px;transition:.2s;border-left:2px solid transparent}
+  .toc-panel a:hover,.toc-panel a.active{background:rgba(36,59,83,.12);color:#243B53;border-left-color:var(--sun);font-weight:700}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media print{
+    :root{--line:#ccc;--line2:#ddd}
+    #progress,nav,.toc-fab,.toc-panel,.toc-overlay,.next-wrap,#petals,.glow-blob,.cover::before,.cover::after{display:none!important}
+    body{background:#fff!important;background-image:none!important}
+    .cover{min-height:auto;padding:40px 0;background:#fff!important}
+    .cover h1,.cover h1 .grad,.sig,.toc-head h3{color:#333!important;background:none!important;-webkit-text-fill-color:#333!important}
+    .card,.sol,.phase,.stat,.env,.dt-step,.shift,.decl,.metric,.flow-col,.chart-box,.next-btn{background:#fff!important;border:1px solid #ddd!important;box-shadow:none!important}
+    .sub-title .hash{display:none}
+    section{padding:24px 0;break-inside:avoid}
+    .reveal{opacity:1!important;transform:none!important}
+    .wrap{max-width:100%}
+    .bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .monologue{background:#fff!important;padding:24px 0!important;border-top:2px solid #333!important}
+    .monologue:before{display:none}
+    .evidence .ev-slot{min-height:90px;background:#fff!important;border:1px dashed #999}
+    .breather{margin:24px 0;padding:24px 0}
+  }
+
+  /* ===== 个人物证：占位框，等待用户填入真实截图 ===== */
+  .evidence{margin:18px 0 2px;border:1px dashed #B9B4A6;background:#FDFCF9;padding:14px 16px}
+  .evidence .ev-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .evidence .ev-no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:1px;color:#B4863F;border:1px solid #E4DCCB;padding:2px 7px}
+  .evidence .ev-label{font-size:12px;font-weight:700;color:#243B53;letter-spacing:.5px}
+  .evidence .ev-hint{font-size:10.5px;color:#8A8D87;margin-left:auto}
+  .evidence .ev-slot{min-height:132px;display:grid;place-items:center;text-align:center;border:1px dashed #CFC9BA;background:repeating-linear-gradient(45deg,#FBF9F4,#FBF9F4 8px,#F7F5EF 8px,#F7F5EF 16px);color:#9A9588;font-size:11.5px;line-height:1.9;padding:18px}
+  .evidence .ev-slot b{display:block;font-size:12.5px;color:#6E6A60;margin-bottom:4px}
+  .evidence .ev-cap{font-size:10.5px;color:#8A8D87;margin-top:9px;line-height:1.7}
+
+  /* ===== 呼吸页：章节间留白，打破卡片均质 ===== */
+  .breather{margin:62px 0 8px;padding:52px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;position:relative}
+  .breather .br-kicker{font-size:10px;letter-spacing:3px;color:#B4863F;font-weight:700;text-transform:uppercase;margin-bottom:20px}
+  .breather .br-quote{font-family:"Songti SC","Noto Serif SC",STSong,Georgia,serif;font-size:clamp(20px,3vw,30px);line-height:1.7;color:#243B53;max-width:720px;margin:0 auto}
+  .breather .br-meta{font-size:10.5px;color:#8A8D87;margin-top:20px;letter-spacing:1px}
+  .breather .br-num{position:absolute;right:0;top:42px;font-family:Georgia,serif;font-size:clamp(70px,10vw,128px);line-height:.8;color:var(--line2);font-weight:700;user-select:none}
+
+  /* ===== 4.4 核心独白：整页处理个人最不可替代的思想 ===== */
+  .monologue{margin:26px 0 6px;border:0;border-top:2px solid #243B53;background:#FDFCF9;padding:56px clamp(24px,6vw,72px);position:relative;overflow:hidden}
+  .monologue:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#B4863F}
+  .monologue .mo-kicker{font-size:10px;letter-spacing:3px;color:#B4863F;font-weight:700;text-transform:uppercase;margin-bottom:22px}
+  .monologue .mo-q{font-family:"Songti SC","Noto Serif SC",STSong,Georgia,serif;font-size:clamp(22px,3.4vw,34px);line-height:1.65;color:#243B53;font-weight:600;max-width:860px}
+  .monologue .mo-rule{width:56px;height:1px;background:#B4863F;margin:28px 0}
+  .monologue .mo-body{max-width:760px}
+  .monologue .mo-body p{font-size:14px;line-height:2;color:#4A4F4B;margin-bottom:16px}
+  .monologue .mo-body strong{color:#243B53;font-weight:700}
+  .monologue .mo-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#B4863F;border:1px solid #E4DCCB;padding:4px 10px;margin-top:6px;letter-spacing:.5px}
+  .monologue .mo-sign{font-family:Georgia,serif;font-style:italic;font-size:13px;color:#8A8D87;margin-top:24px}
+</style>
+</head>
+<body>
+
+<!-- reusable SVG symbols · editorial marks -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cyf-mark" viewBox="0 0 100 100">
+    <rect x="10" y="10" width="80" height="80" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="50" y="62" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="37" font-weight="600" letter-spacing="-2" fill="#FFFFFF">CYF</text>
+    <circle cx="90" cy="10" r="3.5" fill="#FFFFFF"/>
+  </symbol>
+</svg>
+
+<div id="progress"></div>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <a class="brand" href="#top"><span class="logo"><svg><use href="#cyf-mark"/></svg></span><span>AI素养 × 就业准备度</span></a>
+  <div class="navlinks">
+    <a href="#profile">职业画像</a><a href="#tech">科技剖析</a><a href="#wellbeing">福祉设计</a><a href="#reflect">反思与路线图</a><a href="#decl">学术规范</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost" onclick="window.print()">导出 PDF</button>
+    <button class="btn-ghost btn-toc" id="tocOpen">☰ 目录</button>
+  </div>
+</nav>
+
+<!-- ================= COVER ================= -->
+<header class="cover" id="top">
+  <div class="glow-blob a"></div><div class="glow-blob b"></div><div class="glow-blob c"></div>
+  <div id="petals"></div>
+  <div class="cover-corner tl">ePortfolio / 2026<br>Future Work Trends</div>
+  <div class="cover-corner tr">CAI YIFEI<br>香港硕士 · ETWF · Cohort 2026</div>
+
+  <div class="cover-inner">
+    <div class="cover-text">
+      <span class="cover-eyebrow"><span class="dot"></span>个人数字化反思作品集 · DIGITAL REFLECTIVE PORTFOLIO</span>
+      <h1>当算法成为同事，<br>我们如何重新定义<br><span class="grad">「就业准备度」？</span></h1>
+      <div class="sub-en">AI Literacy × Employability</div>
+      <p class="desc">一项关于大学生 AI 素养与就业准备度关系的研究——以自主创业与高校辅导员的双重视角，剖析前沿技术对工作与技能的重塑，并提出以人为本的职场福祉创新方案。</p>
+      <div class="id-tags">
+        <span class="id-tag">作者 <b>CAI YIFEI</b></span>
+        <span class="id-tag g">专业 <b>ETWF</b></span>
+        <span class="id-tag">经历 <b>自主创业 · 线上运营</b></span>
+        <span class="id-tag p">实习 <b>高校辅导员 · 生涯辅导</b></span>
+      </div>
+      <div class="cover-link" id="coverLink">公开版本：<a href="https://s1177929-coder.github.io/eportfolio/" target="_blank" rel="noopener">点击查看在线作品集 ↗</a></div>
+      <button class="enter-btn" id="enterBtn">进入作品集 <span class="arw">↓</span></button>
+    </div>
+    <div class="cover-comp">
+      <div class="cc-top">
+        <span class="cc-num">01</span>
+        <span class="cc-side">A reflective portfolio · 2026</span>
+      </div>
+      <div>
+        <div class="cc-rule"></div>
+        <div class="cc-block"></div>
+        <div class="cc-rule"></div>
+        <div class="cc-cap">AI literacy × employability<br>以研究照亮未来工作的议题</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"></div>Scroll to explore</div>
+</header>
+
+<!-- ================= 01 ================= -->
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no" data-num="01"><svg><use href="#cyf-mark"/></svg></div><div><div class="sub">01 / Personal Profiling & Future-Ready Philosophy</div><h2>个人职业画像与未来工作哲学<span class="cilo">CILO 1</span></h2></div></div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s1-1"><span class="idx">1.1</span>双层实践身份：创业者 × 辅导员<a class="hash" href="#s1-1" title="复制章节链接">#</a></h3>
+      <div class="profile">
+        <div class="avatar"><svg><use href="#cyf-mark"/></svg></div>
+        <div class="who"><h4>CAI YIFEI</h4><div class="role">香港硕士 · ETWF｜定位：AI 增强型的「创造者与教育者」</div>
+          <div class="tags"><span class="tag">自主创业 / 线上运营</span><span class="tag g">高校辅导员 / 生涯辅导</span><span class="tag">人机协作</span><span class="tag g">设计思维</span><span class="tag p">批判性判断</span></div>
+        </div>
+      </div>
+      <p class="tx" style="margin-top:20px">我帮小姨的实体店做线上运营——上线商品、对接海外商家，从「什么都不懂」开始摸索，体会到技术门槛与事业不易；<strong>高校辅导员实习</strong>时，我的提问变成「学生是否真的准备好了？」前者训练我<span class="hl">行动力</span>，后者让我<span class="hl-g">看见人的处境</span>。两段经历的交汇，是我研究「AI 素养与就业准备度」的起点：技术重塑的不只是流程，更是人被看见、被赋能的方式。</p>
+    </div>
+
+    <!-- 个人物证 01：留空。找到截图后，把 .ev-slot 里的占位文字整段换成 <img src="你的截图.jpg" alt="说明"> -->
+    <div class="evidence reveal">
+      <div class="ev-head"><span class="ev-no">EVIDENCE 01</span><span class="ev-label">创业现场 · 实体店线上运营</span><span class="ev-hint">待你放入真实截图</span></div>
+      <div class="ev-slot"><div><b>【此处留空】</b>建议放：上架商品页面 / 与海外商家的沟通记录 / 你在店里的工作照<br>替换方法：把本段占位文字换成 &lt;img src="你的截图.jpg" alt="说明"&gt;</div></div>
+      <div class="ev-cap">这一格只属于你，任何同学都无法套用。目前为占位，等你找到截图后直接替换即可。</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card reveal">
+        <h3 class="sub-title" id="s1-2"><span class="idx">1.2</span>从「实操」到「育人」的认知迁移<a class="hash" href="#s1-2" title="复制章节链接">#</a></h3>
+        <p class="tx">创业时我用豆包、DeepSeek、即梦检索关键词、生成初稿，才发现<span class="hl">「会用工具」不等于「能把事做成」</span>；辅导员实习中，学生遇事问 AI、真到用时却束手无策，简历<span class="hl-g">模板雷同</span>。这让我意识到：<strong>就业准备度的内核是信心与判断力，而非工具清单</strong>。</p>
+        <div class="quote"><b>个人命题：</b>把创业的「实操反思」与辅导员的「育人视角」带入 AI 时代——看见技术如何重塑工作，也看见人如何在不确定中建立信心。</div>
+      </div>
+      <div class="card reveal">
+        <h3 class="sub-title" id="s1-3"><span class="idx">1.3</span>未来工作哲学：双素养与放大器隐喻<a class="hash" href="#s1-3" title="复制章节链接">#</a></h3>
+        <p class="tx">我定位自己是「善于与 AI 协作的人」：从 <span class="hl">learn about AI</span> 走向 <span class="hl-g">learn with AI</span>。我认同 Walther（2026）的<strong>「双素养」（Double Literacy）</strong>——人类素养与算法素养：既理解人的认知与伦理判断，也理解算法的逻辑与局限。</p>
+        <div class="quote g"><b>一句话哲学：</b>把 AI 当作放大器而非替代品——放大判断力、创造力与同理心，而非惰性。</div>
+      </div>
+      <div class="card reveal">
+        <h3 class="sub-title" id="s1-4"><span class="idx">1.4</span>职业价值观与社会责任<a class="hash" href="#s1-4" title="复制章节链接">#</a></h3>
+        <p class="tx">我关注的是「创造真正有价值的内容」，创业的辛苦让我更确定想要踏实、能沉淀的方向。就业准备度若被简化为技能竞赛，就会忽视信心、自我认知与心理成本。</p>
+        <ul class="datalist"><li><b>创造</b> 做能被真实使用的内容，而非漂亮模板。</li><li><b>阳光</b> 在喜欢的项目里保持热忱。</li><li><b>平衡</b> 工作与生活分开，可持续比透支重要。</li><li><b>从容</b> 让 AI 得心应手，由人决定何时用、为何用。</li></ul>
+        <div class="badge-row"><span class="badge gr">AI 向善</span><span class="badge gr">数字包容</span><span class="badge am">终身学习</span></div>
+      </div>
+    </div>
+
+    <div class="next-wrap reveal"><a class="next-btn" href="#tech"><span class="nb-icon"><svg><use href="#cyf-mark"/></svg></span><span class="nb-text"><small>下一页 · Next Chapter</small><b>前沿科技深度剖析与工作重塑研究</b></span><span class="nb-arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no" data-num="02"><svg><use href="#cyf-mark"/></svg></div><div><div class="sub">02 / Deep-Dive: Emerging Tech & Future Work Transformation</div><h2>前沿科技深度剖析与工作重塑研究<span class="cilo">CILO 1 · CILO 3</span></h2></div></div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s2-1"><span class="idx">2.1</span>历史坐标：从通用技术到「认知底层」的革命<a class="hash" href="#s2-1" title="复制章节链接">#</a></h3>
+      <p class="tx">从历史视角看，蒸汽机、电气化、信息技术等<strong>通用目的技术（General-Purpose Technology，简称 GPT，与 ChatGPT 并非同一概念）</strong>都会重构技能图谱，遵循「先替代常规任务，再放大非常规能力」的规律。生成式 AI 的特殊性在于：它首次大规模冲击<span class="hl-g">入门级认知任务</span>——初步调研、撰写初稿、基础分析，恰是大学生进入职场的「第一级台阶」。台阶被抽走，就业准备度的定义就被改写了。</p>
+      <p class="tx">WEF《2025 年未来就业报告》指出，AI 与信息处理被 86% 的雇主视为 2030 年最具变革性的技术。把镜头转向<strong>高等教育</strong>，问题更尖锐：学生如何理解这些「核心能力需求」？我的研究问题由此确立：<span class="hl">大学生对未来 AI 核心能力需求的认知研究</span>。认知若停在「会用工具」，准备度就只能停在表层。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card case-card reveal">
+        <span class="case-tag">案例 A · 高等教育与生涯教育</span>
+        <h3 class="sub-title" id="s2-2"><span class="idx">2.2</span>行业案例：高校如何用 AI 做就业辅导<a class="hash" href="#s2-2" title="复制章节链接">#</a></h3>
+        <p class="tx"><strong>东北林业大学「简历门诊」：</strong>据《人民日报》2025 年 4 月报道，学校用智能终端生成简历诊断报告；学生担忧「都用 AI 优化，简历会不会同质化？」校方回应：<span class="hl">「将 AI 建议作为参考，而非模板」</span>。这与我的辅导员观察一致：简历雷同的根源不在工具，而在自我认知。</p>
+        <p class="tx"><strong>华东师范大学「成长型简历」：</strong>学生入学即建档案、每年更新，再借 AI 分模块梳理。辅导员陶洁强调保留<span class="hl-g">「面谈时的人文关怀、价值观引领」</span>——AI 负责结构化检索，人负责看见学生。<span class="hl">技术的问题，最终往往以「人的问题」呈现</span>。</p>
+      </div>
+      <div class="card reveal">
+        <h3 class="sub-title" id="s2-3"><span class="idx">2.3</span>就业准备度悖论与机制<a class="hash" href="#s2-3" title="复制章节链接">#</a></h3>
+        <p class="tx">数据呈现矛盾图景：McKinsey 2025 显示 78% 的组织已使用 AI；但斯坦福研究发现 22–25 岁在 AI 高暴露职业中的就业下降约 13%。BGI 与哈佛揭示：<strong>成长型岗位</strong>入门任务与 AI 高度重叠，新人失去积累隐性知识的台阶；<strong>精通型岗位</strong>则更依赖前置知识。</p>
+        <p class="tx">校园里的断层是：学生<strong>遇事问 AI，真到用时却束手无策</strong>——「会用」与「懂用」之间存在认知鸿沟。我的核心命题：<span class="hl">AI 素养正在成为就业准备度的「新基础层」</span>。只懂工具而无判断与共情，会在「技能商品化」中失去溢价。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s2-4"><span class="idx">2.4</span>全球化与人口结构的多维分析（CILO 3）<a class="hash" href="#s2-4" title="复制章节链接">#</a></h3>
+      <p class="tx">技术从不作用于真空。WEF 2025 指出：<strong>地缘经济碎片化</strong>预计改变约 34% 受访企业的商业模式；<strong>人口老龄化</strong>与<strong>劳动年龄人口扩张</strong>并存，前者催生护理经济，后者扩大教育需求，带动教学辅导与「自我激励」类技能上升。</p>
+      <p class="tx">回看中国与香港：老龄化与少子化叠加使「以更少劳动力支撑更复杂服务」成为刚需；大湾区跨境就业对<strong>沟通共情、韧性敏捷</strong>提出更高要求。「就业准备度」必须放进更大的网里理解——技术、全球化、人口结构交织，决定了哪些工作被创造、谁最容易被落下。<span class="hl-g">这也是我把研究聚焦在大学生认知层面的原因。</span></p>
+      <div class="metrics">
+        <div class="metric"><div class="v">34%</div><div class="k">企业受地缘碎片化影响</div></div>
+        <div class="metric"><div class="v">63%</div><div class="k">雇主视技能差距为最大障碍</div></div>
+        <div class="metric"><div class="v">85%</div><div class="k">雇主计划优先提升员工技能</div></div>
+        <div class="metric"><div class="v">64%</div><div class="k">雇主将健康福祉列引才首策</div></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s2-5"><span class="idx">2.5</span>多模态①技能雷达图：现状 vs 一年目标<a class="hash" href="#s2-5" title="复制章节链接">#</a></h3>
+      <div class="toggle" role="group" aria-label="雷达图视图切换"><button class="active" data-view="both">对比视图</button><button data-view="now">当前水平</button><button data-view="target">一年目标</button></div>
+      <div class="viz-wrap">
+        <div class="chart-box"><svg id="radar" viewBox="0 0 360 340" aria-label="AI素养技能雷达图"></svg></div>
+        <div><div class="legend"><span><i class="swatch" style="background:#243B53"></i>当前水平</span><span><i class="swatch" style="background:#B4863F"></i>一年目标</span></div>
+          <p class="tx" style="margin-top:16px">六维度：<strong>AI 工具运用、数据分析、协作沟通、设计思维、进修规划、心理韧性</strong>（当前 50–60，目标 90–100）。短板集中在「AI 工具运用」「进修规划」「心理韧性」。技术技能与软技能并列，提醒我：<span class="hl">真正的准备度是能力与信心的共同成长</span>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card reveal">
+        <h3 class="sub-title" id="s2-6"><span class="idx">2.6</span>多模态②技能需求变化条形图<a class="hash" href="#s2-6" title="复制章节链接">#</a></h3>
+        <p class="tx">依据 WEF 2025 对 2025–2030 年技能重要性的预测（示意分值）：「AI 与大数据」领跑，「创造性思维」「韧性敏捷」同样居高——技术技能与人文技能形成「双高」结构。</p>
+        <div class="bars" id="bars">
+          <div class="bar-row"><span>AI 与大数据</span><div class="bar-track"><div class="bar-fill" data-w="94"></div></div><span class="bar-val">94</span></div>
+          <div class="bar-row"><span>网络与网络安全</span><div class="bar-track"><div class="bar-fill" data-w="86"></div></div><span class="bar-val">86</span></div>
+          <div class="bar-row"><span>技术素养</span><div class="bar-track"><div class="bar-fill" data-w="83"></div></div><span class="bar-val">83</span></div>
+          <div class="bar-row"><span>创造性思维</span><div class="bar-track"><div class="bar-fill" data-w="80"></div></div><span class="bar-val">80</span></div>
+          <div class="bar-row"><span>韧性、灵活与敏捷</span><div class="bar-track"><div class="bar-fill" data-w="78"></div></div><span class="bar-val">78</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 class="sub-title" id="s2-7"><span class="idx">2.7</span>多模态③岗位净变化瀑布图<a class="hash" href="#s2-7" title="复制章节链接">#</a></h3>
+        <p class="tx">WEF 预计 2025–2030 年结构性转型相当于今天 22% 的岗位：<strong>新增 1.7 亿</strong>、<strong>消失 9200 万</strong>，相抵<strong>净增约 7800 万</strong>。净增是「新增 − 消失」的结果，而非并列的第三类岗位——这正是本图采用瀑布图而非饼图的原因。</p>
+        <div class="chart-box">
+          <svg viewBox="0 0 440 205" aria-label="岗位净变化瀑布图：新增1.7亿，消失9200万，净增7800万">
+            <g stroke="#EDEAE1" stroke-width="1"><line x1="38" y1="40" x2="424" y2="40"/><line x1="38" y1="105" x2="424" y2="105"/><line x1="38" y1="170" x2="424" y2="170"/></g>
+            <g font-size="9" fill="#8A8D87"><text x="2" y="44">200M</text><text x="2" y="109">100M</text><text x="14" y="174">0</text></g>
+            <rect x="70" y="60" width="70" height="110" fill="#243B53"/>
+            <text x="105" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#243B53">+1.7亿</text>
+            <rect x="190" y="60" width="70" height="60" fill="#B4863F"/>
+            <text x="225" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#B4863F">−9200万</text>
+            <line x1="140" y1="60" x2="190" y2="60" stroke="#8A8D87" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="260" y1="120" x2="310" y2="120" stroke="#8A8D87" stroke-width="1" stroke-dasharray="3 3"/>
+            <rect x="310" y="120" width="70" height="50" fill="#4A6582"/>
+            <text x="345" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#4A6582">+7800万</text>
+            <g font-size="11" fill="#4A4F4B" text-anchor="middle"><text x="105" y="193">新增岗位</text><text x="225" y="193">消失岗位</text><text x="345" y="193">净增结果</text></g>
+          </svg>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-row"><i class="sw" style="background:#243B53"></i>新增 1.7 亿（AI、大数据、网络安全等）</div>
+          <div class="dl-row"><i class="sw" style="background:#B4863F"></i>消失 9200 万（常规文书、基础客服等）</div>
+          <div class="dl-row"><i class="sw" style="background:#4A6582"></i>净增 7800 万 = 新增 − 消失（计算结果）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s2-8"><span class="idx">2.8</span>多模态④技能过时率趋势折线图<a class="hash" href="#s2-8" title="复制章节链接">#</a></h3>
+      <p class="tx">WEF 历年报告显示：劳动者技能到未来五年被改变或过时的比例，从 2020 年的 57% 回落至 2023 年的 44%、2025 年的 39%。近四成技能仍需更新——「终身学习」是就业准备度的刚需。</p>
+      <div class="chart-box">
+        <svg viewBox="0 0 440 190">
+          <g stroke="#EDEAE1" stroke-width="1">
+            <line x1="50" y1="30" x2="420" y2="30"/><line x1="50" y1="65" x2="420" y2="65"/><line x1="50" y1="100" x2="420" y2="100"/><line x1="50" y1="135" x2="420" y2="135"/>
+          </g>
+          <g font-size="10" fill="#8A8D87"><text x="18" y="34">60%</text><text x="18" y="69">50%</text><text x="18" y="104">40%</text><text x="18" y="139">30%</text></g>
+          <polyline points="80,44 250,90 400,106" fill="none" stroke="#243B53" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#fff" stroke="#243B53" stroke-width="3"><circle cx="80" cy="44" r="6"/><circle cx="250" cy="90" r="6"/><circle cx="400" cy="106" r="6"/></g>
+          <g font-size="12" font-weight="800" fill="#243B53" text-anchor="middle"><text x="80" y="30">57%</text><text x="250" y="76">44%</text><text x="400" y="92">39%</text></g>
+          <g font-size="11" fill="#4A4F4B" text-anchor="middle"><text x="80" y="165">2020</text><text x="250" y="165">2023</text><text x="400" y="165">2025</text></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s2-9"><span class="idx">2.9</span>多模态⑤工作流程重构图<a class="hash" href="#s2-9" title="复制章节链接">#</a></h3>
+      <p class="tx">以我创业时为实体店做「线上运营」为例：AI 把人的角色<strong>从执行端上移到判断端</strong>——价值集中在选品策略与信息核对。</p>
+      <div class="flow">
+        <div class="flow-col"><h4>传统工作流程 <span class="pill">人做全部</span></h4>
+          <div class="step"><span class="ic">1</span>确定上架商品与定价方向</div><div class="step"><span class="ic">2</span>人工检索关键词与竞品资料</div><div class="step"><span class="ic">3</span>逐件撰写商品描述、上传信息</div><div class="step"><span class="ic">4</span>反复核对规格与翻译</div><div class="step"><span class="ic">5</span>对接海外商家并交付上线</div>
+          <p class="flow-note">瓶颈：时间大量消耗在检索、录入与反复校对，策略思考被挤压。</p></div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-col modern"><h4>AI 增强工作流程 <span class="pill">人机协同</span></h4>
+          <div class="step up"><span class="ic human">人</span>定义选品、定价与海外商家对接策略</div><div class="step"><span class="ic ai">AI</span>用豆包/DeepSeek 检索关键词、生成描述初稿</div><div class="step up"><span class="ic human">人</span>核对商品信息、修正不准确的生成内容</div><div class="step"><span class="ic ai">AI</span>批量生成多版本文案与翻译供比选</div><div class="step up"><span class="ic human">人</span>守住平台规则、品牌一致性与客户体验</div>
+          <p class="flow-note g">升级：人聚焦策略与把关；AI 承担检索、初稿与批量化环节。</p></div>
+      </div>
+    </div>
+
+    <!-- 个人物证 02：留空。找到截图后，把 .ev-slot 里的占位文字整段换成 <img src="你的截图.jpg" alt="说明"> -->
+    <div class="evidence reveal">
+      <div class="ev-head"><span class="ev-no">EVIDENCE 02</span><span class="ev-label">我的 AI 工作流 · 真实操作痕迹</span><span class="ev-hint">待你放入真实截图</span></div>
+      <div class="ev-slot"><div><b>【此处留空】</b>建议放：豆包 / DeepSeek / 即梦的实际操作截图 / 关键词检索记录 / 商品描述初稿与人工修改的对比<br>替换方法：把本段占位文字换成 &lt;img src="你的截图.jpg" alt="说明"&gt;</div></div>
+      <div class="ev-cap">把上图的工作流从"示意"变成"证据"——这一格需要你自己的操作痕迹。</div>
+    </div>
+
+    <div class="next-wrap reveal"><a class="next-btn" href="#wellbeing"><span class="nb-icon"><svg><use href="#cyf-mark"/></svg></span><span class="nb-text"><small>下一页 · Next Chapter</small><b>职场环境与员工福祉创新设计</b></span><span class="nb-arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- 呼吸页：从数据回到人，打破卡片的均质节奏 -->
+<div class="breather reveal">
+  <div class="br-num">02</div>
+  <div class="br-kicker">Interlude · 过渡</div>
+  <div class="br-quote">所有图表都在回答同一个问题：<br>人，如何在技术里保持主体性？</div>
+  <div class="br-meta">02 / 05 · 从数据，回到人</div>
+</div>
+
+<!-- ================= 03 ================= -->
+<section id="wellbeing">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no" data-num="03"><svg><use href="#cyf-mark"/></svg></div><div><div class="sub">03 / Workplace Environment & Workforce Well-being Design</div><h2>职场环境与员工福祉创新设计<span class="cilo">CILO 2</span></h2></div></div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s3-1"><span class="idx">3.1</span>技术普及带来的心理与协作痛点<a class="hash" href="#s3-1" title="复制章节链接">#</a></h3>
+      <p class="tx">结合辅导员实习观察，AI 普及带来的痛点是切身的<strong>心理与协作问题</strong>：</p>
+      <ul class="datalist"><li><b>会用不会想</b> 遇事问 AI，真到关键场景便束手无策——工具依赖替代了判断力训练。</li><li><b>亮点消失</b> 简历雷同反映的不是技能不足，而是自信缺失。</li><li><b>信心断层</b> 「技能过时率 39%」叠加就业不确定性，让「我能做什么」成为问号。</li><li><b>边界模糊</b> AI 模糊学习、工作与生活界限，加剧耗竭。</li></ul>
+      <p class="tx" style="margin-top:14px">WEF 2025 显示，<strong>64% 的雇主已将「支持员工健康与福祉」列为吸引人才的首要策略</strong>。福祉不再是福利点缀，而是组织韧性的核心。</p>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s3-2"><span class="idx">3.2</span>设计思维：从共情到原型的五步法<a class="hash" href="#s3-2" title="复制章节链接">#</a></h3>
+      <p class="tx">我把设计思维（Design Thinking）引入福祉方案，确保它是<strong>以人为中心、可验证</strong>的机制：</p>
+      <div class="dt-process">
+        <div class="dt-step"><div class="n">01</div><div class="t">共情 Empathize</div><div class="d">访谈学生与新人，理解「会用 AI 却没信心」的真实体验</div></div>
+        <div class="dt-step"><div class="n">02</div><div class="t">定义 Define</div><div class="d">聚焦「亮点可见、心理安全、边界清晰」三大核心需求</div></div>
+        <div class="dt-step"><div class="n">03</div><div class="t">构思 Ideate</div><div class="d">发散双导师、无过错复盘圈、成长型简历墙等机制</div></div>
+        <div class="dt-step"><div class="n">04</div><div class="t">原型 Prototype</div><div class="d">设计「共生成长舱」的物理/虚拟最小方案</div></div>
+        <div class="dt-step"><div class="n">05</div><div class="t">测试 Test</div><div class="d">用简历回应率、心理安全指数、参与满意度小范围验证</div></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s3-3"><span class="idx">3.3</span>机制方案：「共生成长舱」<a class="hash" href="#s3-3" title="复制章节链接">#</a></h3>
+      <p class="tx">因为在实习里见过太多「会用却不敢用」的学生，我设计<strong>「人类导师 + AI 导师」</strong>双轨机制：4–6 人为一个 Pod，围绕真实项目「做中学、复盘中学」。名称取「共生」之意——<span class="hl">人与 AI 互相成就</span>。它让人保有<strong>可控感、可成长感、被看见感</strong>，对应自我决定理论（SDT）的三大心理需求。</p>
+      <div class="solution">
+        <div class="sol reveal"><div class="ic">01</div><h5>双导师制 · 人类 + AI</h5><p>人类导师提供经验与心理支持，AI 导师提供即时反馈，既保留温度又放大效率。</p><span class="theory">SDT · 胜任感</span></div>
+        <div class="sol g reveal"><div class="ic">02</div><h5>无过错复盘圈</h5><p>每周复盘会公开讨论 AI 失误与人的误判，不追责只学习，营造心理安全感。</p><span class="theory">心理安全 · 内在激励</span></div>
+        <div class="sol p reveal"><div class="ic">03</div><h5>成长型简历墙 · 亮点可见</h5><p>借鉴华东师大做法，建立年度更新的成长档案，用 AI 辅助梳理而非套模板，帮每个人讲清自己的亮点。</p><span class="theory">自我认知 · 成长型思维</span></div>
+        <div class="sol reveal"><div class="ic">04</div><h5>阳光边界 · 离线权</h5><p>设定「无 AI 深度时段」与离线边界，把生活时间还给个人，对抗「永远在线」的耗竭文化。</p><span class="theory">心理健康 · 工作生活平衡</span></div>
+      </div>
+    </div>
+
+    <!-- 个人物证 03：留空。找到截图后，把 .ev-slot 里的占位文字整段换成 <img src="你的截图.jpg" alt="说明"> -->
+    <div class="evidence reveal">
+      <div class="ev-head"><span class="ev-no">EVIDENCE 03</span><span class="ev-label">一线观察 · 辅导员实习笔记</span><span class="ev-hint">待你放入真实截图</span></div>
+      <div class="ev-slot"><div><b>【此处留空】</b>建议放：学生简历反馈记录（请脱敏）/ 你手写的实习观察笔记 / 方案草图 / 一次真实谈心的文字摘要<br>替换方法：把本段占位文字换成 &lt;img src="你的截图.jpg" alt="说明"&gt;</div></div>
+      <div class="ev-cap">"共生成长舱"不是凭空设计的，它的原型来自这些一手观察。请记得隐去学生个人信息。</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card reveal">
+        <h3 class="sub-title" id="s3-4"><span class="idx">3.4</span>物理与虚拟环境设计细节<a class="hash" href="#s3-4" title="复制章节链接">#</a></h3>
+        <div class="env-grid" style="grid-template-columns:1fr">
+          <div class="env"><h5><span class="dot"></span>物理空间层</h5><ul><li>阳光角：自然光与暖色调，营造积极氛围</li><li>静音专注舱：供「无 AI 深度思考」，降噪与柔和照明</li><li>协作工坊：可书写墙面 + 大屏，支持人机共创与复盘</li><li>心理安全角：非正式谈心区，降低求助门槛</li></ul></div>
+          <div class="env g"><h5><span class="dot"></span>虚拟机制层</h5><ul><li>AI 导师助手：嵌入工作流，提供即时反馈</li><li>成长型简历墙：可视化亮点与年度成长轨迹</li><li>异步协作看板：减少无效会议，保护生活边界</li><li>情绪支持入口：匿名求助与心理资源一键可达</li></ul></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 class="sub-title" id="s3-5"><span class="idx">3.5</span>可行性评估与管理思维转变<a class="hash" href="#s3-5" title="复制章节链接">#</a></h3>
+        <p class="tx">传统管理把人视为「资源」；现代管理思维强调<strong>人是目的本身</strong>。孵化舱把「信心」「归属感」「边界权」写进机制而非口号，呼应 CILO 2：好的工作场所应让技术放大人的优势，守护尊严、健康与连接。</p>
+        <div class="metrics"><div class="metric"><div class="v">≥85%</div><div class="k">新人 12 个月留存率（HR 季度统计）</div></div><div class="metric"><div class="v">≥4.2/5</div><div class="k">心理安全指数（Edmondson 量表）</div></div><div class="metric"><div class="v">+30%</div><div class="k">技能微凭证获取增速</div></div><div class="metric"><div class="v">≥4.5/5</div><div class="k">协作满意度（匿名问卷）</div></div></div>
+        <p class="tx" style="margin-top:14px"><b>测量方法：</b>4–6 人 Pod 内做 8 周试点，前后测各一次。留存率取自 HR 季度统计，心理安全用 Edmondson 7 题量表，满意度为匿名问卷，技能增速取微凭证平台数据。达标再扩大试点，未达标则回到定义环节重来。</p>
+        <div class="quote g"><b>设计原则：</b>技术用来增强人，而非替换人与人之间的连接。让 AI 接管流程，让人回归关系与意义——在全球化与人口结构重塑劳动供给的当下（CILO 3），这种「以人为本」的设计更具张力。</div>
+      </div>
+    </div>
+
+    <div class="next-wrap reveal"><a class="next-btn" href="#reflect"><span class="nb-icon"><svg><use href="#cyf-mark"/></svg></span><span class="nb-text"><small>下一页 · Next Chapter</small><b>批判性反思与个人发展认知演进</b></span><span class="nb-arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- 呼吸页：从方案回到自己 -->
+<div class="breather reveal">
+  <div class="br-num">03</div>
+  <div class="br-kicker">Interlude · 过渡</div>
+  <div class="br-quote">设计之外，<br>我必须面对自己的矛盾。</div>
+  <div class="br-meta">03 / 05 · 从方案，回到自己</div>
+</div>
+
+<!-- ================= 04 ================= -->
+<section id="reflect">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no" data-num="04"><svg><use href="#cyf-mark"/></svg></div><div><div class="sub">04 / Reflective Learning Journey & Strategic Career Roadmap</div><h2>批判性反思与个人发展认知演进<span class="cilo">CILO 4</span></h2></div></div>
+
+    <div class="grid2">
+      <div class="card reveal">
+        <h3 class="sub-title" id="s4-1"><span class="idx">4.1</span>结构化反思模型：What → So What → Now What<a class="hash" href="#s4-1" title="复制章节链接">#</a></h3>
+        <p class="tx">我以「What–So What–Now What」结合 Gibbs 反思循环，记录学期中的认知迭代：</p>
+        <div class="timeline">
+          <div class="tnode"><div class="tph">WHAT · 发生了什么</div><h5>创业受挫，才发现「什么都不懂」</h5><p>帮小姨的实体店做线上运营，我以为会用 AI 工具就能把事做成，结果在商品上线与海外对接中处处碰壁。</p></div>
+          <div class="tnode"><div class="tph">SO WHAT · 这意味着什么</div><h5>学生的问题不是不会用，而是不敢用</h5><p>辅导员实习中，学生让 AI 代劳思考，简历千篇一律，真到用时却束手无策。信心与自我认知才是缺口，这与我的挫败同源。</p></div>
+          <div class="tnode"><div class="tph">NOW WHAT · 我要怎么做</div><h5>先补上能力与信心的双重储备</h5><p>我选择先进修，把研究聚焦为「大学生对未来 AI 核心能力需求的认知」，并用这份作品集作公开的自我审视。</p></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 class="sub-title" id="s4-2"><span class="idx">4.2</span>理论透镜：信心从何而来<a class="hash" href="#s4-2" title="复制章节链接">#</a></h3>
+        <p class="tx">这门课上冲击最大的，是把「激励」从外在奖励拉回内在动机的<strong>自我决定理论（Deci &amp; Ryan）</strong>：自主、胜任、关联。</p>
+        <ul class="datalist"><li><b>自主</b> 先进修是自己的决定，而非被潮流推着走。</li><li><b>胜任</b> 创业挫败说明「胜任」是能把事做成，而非会用工具。</li><li><b>关联</b> 被学生信任，让我看见关系与关怀的价值。</li></ul>
+        <p class="tx" style="margin-top:14px">再叠加 Dweck 的<strong>成长型思维</strong>——暂时的「不懂」不是终点，而是可成长的空间。这解释了我为何不想为了「稳定」而上班：真正吸引我的，是持续成长与创造。</p>
+        <div class="quote"><b>最深的触动：</b><b class="hl-g">技术会变，但人的自主、胜任与连接，始终是就业准备度的内核。</b></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s4-3"><span class="idx">4.3</span>关键认知转折与心智模型迭代<a class="hash" href="#s4-3" title="复制章节链接">#</a></h3>
+      <p class="tx">反思中最真诚的，不是「学到了什么」，而是「我如何改变了看法」：</p>
+      <div class="shifts">
+        <div class="shift"><div class="arw"><b>虚无</b> → <i>踏实</i></div><p>创业让我从「想做酷的东西」转向能沉淀、能落地的方向。</p></div>
+        <div class="shift"><div class="arw"><b>工具观</b> → <i>信心观</i></div><p>从「会用 AI 就是素养」到「技能重要，但信心更重要」——会用却不敢用，等于没准备。</p></div>
+        <div class="shift"><div class="arw"><b>回避</b> → <i>主动成长</i></div><p>「不想上班」起初像逃避，后来我把它理解为主动选择：先把自己的任务完成，再谈下一步。</p></div>
+      </div>
+      <div class="quote g"><b>这门课教会我的，不是预测未来，而是</b><b class="hl-g">在不确定的未来里保持学习的能力，以及把信心建立在真实能力上的耐心</b>。</div>
+    </div>
+
+    <!-- 4.4 核心独白：整页处理个人最不可替代的思想，锚点 s4-4 保留 -->
+    <div class="monologue reveal" id="s4-4">
+      <div class="mo-kicker">4.4 / 核心独白 · A Necessary Contradiction <a class="hash" href="#s4-4" title="复制章节链接">#</a></div>
+      <div class="mo-q">我研究「就业准备度」，<br>自己却暂缓就业。<br>这两者矛盾吗？</div>
+      <div class="mo-rule"></div>
+      <div class="mo-body">
+        <p>起初我也怀疑自己。但梳理后意识到，<strong>这恰恰是我研究问题的个人注脚</strong>：「准备度」从来不等于「马上上岗」。创业让我看清自己「什么都不懂」，辅导员工作让我看到学生「会用却不敢用」。若在没想清楚时被推进职场，我不过是简历雷同的学生中的又一个。先进修，是拒绝在不了解自己时被定义。</p>
+        <p>我也批判地承认：这是一种<strong>「有条件的选择」</strong>。家里包容让我有余地慢下来，但并非人人都有这份幸运。这提醒我研究存在盲点——<strong>就业准备度不能只归因于个人技能与心态，还受家庭支持、经济条件等结构性因素影响</strong>。这份幸运值得反省，也让我更愿关注「没有慢下来权利」的同学。</p>
+        <p><strong>我的回答：</strong>不是不就业，而是先让自己真正「准备好」——用进修补上学历与能力的储备，再用这份作品集把成长路径公开地走一遍。</p>
+        <span class="mo-tag">CILO 3 · 谁更容易被落下</span>
+        <div class="mo-sign">— CAI YIFEI</div>
+      </div>
+    </div>
+
+    <!-- 个人物证 04：留空。找到截图后，把 .ev-slot 里的占位文字整段换成 <img src="你的截图.jpg" alt="说明"> -->
+    <div class="evidence reveal">
+      <div class="ev-head"><span class="ev-no">EVIDENCE 04</span><span class="ev-label">反思手迹 · 当时写下的话</span><span class="ev-hint">待你放入真实截图</span></div>
+      <div class="ev-slot"><div><b>【此处留空】</b>建议放：你写下这段反思时的手写笔记 / 草稿 / 备忘录截图<br>替换方法：把本段占位文字换成 &lt;img src="你的截图.jpg" alt="说明"&gt;</div></div>
+      <div class="ev-cap">让这段最私人的独白，配上一份真正属于你的手迹。</div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="sub-title" id="s4-5"><span class="idx">4.5</span>个人未来 1–2 年进修与成长路线图<a class="hash" href="#s4-5" title="复制章节链接">#</a></h3>
+      <p class="tx">我的短期原则很简单：<strong>先把自己的任务完成</strong>。围绕「学历与能力储备」和「做感兴趣的事」，我制定三阶段路线图：</p>
+      <div class="roadmap">
+        <div class="phase"><div class="ph">PHASE 01 · 0–6 个月</div><h5>完成当下：把任务与研究做扎实</h5><ul><li>按 DDL 完成课程与作品集，不拖延</li><li>梳理「大学生对未来 AI 核心能力需求的认知」研究问题</li><li>复盘创业与辅导员经历，整理一手观察笔记</li></ul></div>
+        <div class="phase"><div class="ph">PHASE 02 · 6–12 个月</div><h5>储备：确定进修方向并补齐能力</h5><ul><li>明确申请方向，完成语言与材料准备</li><li>把雷达图短板（AI 运用、进修规划、心理韧性）练到目标分</li><li>参与研究或助教工作，练习协作沟通与事实核查</li></ul></div>
+        <div class="phase"><div class="ph">PHASE 03 · 12–24 个月</div><h5>沉淀：在感兴趣的方向上扎根</h5><ul><li>完成硕士阶段核心课程与研究，形成可分享成果</li><li>把「共生成长舱」做成小范围实践</li><li>长期愿景：做自己感兴趣的事，以自己的方式参与世界</li></ul></div>
+      </div>
+    </div>
+
+    <div class="next-wrap reveal"><a class="next-btn" href="#decl"><span class="nb-icon"><svg><use href="#cyf-mark"/></svg></span><span class="nb-text"><small>下一页 · Next Chapter</small><b>学术规范、AI 伦理与专业表达</b></span><span class="nb-arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section id="decl">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no" data-num="05"><svg><use href="#cyf-mark"/></svg></div><div><div class="sub">05 / Academic Integrity, AI Ethics & Professional Expression</div><h2>学术规范、AI 使用伦理与专业表达</h2></div></div>
+
+    <div class="decl reveal">
+      <h3 class="sub-title" id="s5-1" style="color:#243B53"><span class="idx">5.1</span>生成式 AI 使用声明<a class="hash" href="#s5-1" title="复制章节链接">#</a></h3>
+      <p class="tx">为符合学术诚信与课程要求，特此声明创作过程中的生成式 AI 使用情况，明确人机协同边界：</p>
+      <ul><li><b>工具：</b>实际使用<strong>豆包、DeepSeek、即梦（Jimeng）</strong>等生成式 AI：创业期间用于检索关键词、生成商品描述初稿与图片灵感；本作品集制作中用于结构梳理、措辞润色与图表可视化代码生成。</li><li><b>人工主导：</b>研究命题「大学生对未来 AI 核心能力需求的认知研究」、个人经历（自主创业、高校辅导员实习）与全部反思均由本人独立提出与审阅；所有公开数据均核对至原始报告。</li><li><b>核实与修改：</b>AI 生成的初稿经本人逐段事实核查、观点修正与个性化改写，最终文本体现本人理解、经历与价值观。</li><li><b>边界：</b>未使用 AI 伪造数据、虚构个人经历或代写全部反思内容；引用之处均以参考文献标注；雷达图为本人真实自评，其余公开数据已注明来源。</li></ul>
+    </div>
+
+    <div class="card reveal" style="margin-top:18px">
+      <h3 class="sub-title" id="s5-2"><span class="idx">5.2</span>参考文献与归档信息<a class="hash" href="#s5-2" title="复制章节链接">#</a></h3>
+      <ol class="refs">
+        <li>World Economic Forum. (2025). <i>The Future of Jobs Report 2025</i>. https://www.weforum.org/publications/the-future-of-jobs-report-2025/</li>
+        <li>McKinsey &amp; Company. (2025). <i>The State of AI: How Organizations Are Rewiring to Capture Value</i>. https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai</li>
+        <li>Burning Glass Institute &amp; Harvard Business School. (2025). <i>The Expertise Upheaval: How AI Is Reshaping the Early-Career Ladder</i>. https://www.burningglass.org/</li>
+        <li>Graduate Management Admission Council. (2024–2025). <i>Prospective Students Survey</i>; <i>Corporate Recruiters Survey</i>. https://www.gmac.com/</li>
+        <li>AACSB International. (2025). <i>Scaffold AI Literacy, Boost Student Employability</i>; <i>The Divided Demands of AI Literacy</i>. https://www.aacsb.edu/</li>
+        <li>Stanford Digital Economy Lab. (2025). <i>Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence</i>. https://digitaleconomy.stanford.edu/ ; J.P. Morgan Global Research. (2025). https://www.jpmorgan.com/insights/</li>
+        <li>Walther, C. C. (2026). <i>Artificial Intelligence for Inspired Action: The Technology We Need for the World We Want</i>. Palgrave Macmillan, Springer Nature. ISBN 978-3-032-06277-2.（提出 human literacy + algorithmic literacy 的「双素养」）；中文报道见中国社会科学网，2025-09-19，https://cssn.cn/skgz/bwyc/202509/t20250919_5916294.shtml</li>
+        <li>Deci, E. L., &amp; Ryan, R. M. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. <i>American Psychologist</i>, 55(1), 68–78. https://selfdeterminationtheory.org/ ; Dweck, C. S. (2006). <i>Mindset: The New Psychology of Success</i>. ; Edmondson, A. (1999). Psychological Safety and Learning Behavior in Work Teams. <i>Administrative Science Quarterly</i>, 44(2), 350–383.</li>
+        <li>《人民日报》2025年4月22日第7版：《诊断简历问题，给出面试建议 人工智能，求职季里当「参谋」》. http://paper.people.com.cn/</li>
+        <li>中国网教育 / 中青报·中青网，2025年8月：《优化简历、辅导面试！职业生涯教育请来 AI「助教」》. https://edu.china.com.cn/ ; https://www.cyol.com/</li>
+        <li>《生涯教育驶入「智能导航」新赛道》——浙江工业大学之江学院 AI 就业赋能中心、温州大学「AI+」就业育人共同体实践报道.</li>
+      </ol>
+      <div class="badge-row"><span class="badge">归档格式：静态 HTML / PDF</span><span class="badge" id="publicLinkBadge">公开链接已上线（见封面）</span><span class="badge gr">提交平台：Moodle 指定页面</span><span class="badge am">注意 DDL，迟交扣 30%</span></div>
+    </div>
+
+    <div class="next-wrap reveal"><a class="next-btn" href="#top"><span class="nb-icon"><svg><use href="#cyf-mark"/></svg></span><span class="nb-text"><small>回到开头 · Back to Top</small><b>回到封面 · Back to Cover</b></span><span class="nb-arrow">↑</span></a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><p class="sig">CAI YIFEI · 香港硕士 · ETWF</p>"先成为更好的自己，再决定用什么样的方式来参与到这个世界。" —— 以科学精神理解技术，以人文温度面向未来。<br>© 2026 个人数字化反思作品集 ePortfolio</div></footer>
+
+<button class="toc-fab" id="tocFab">☰ 章节目录</button>
+<div class="toc-overlay" id="tocOverlay"></div>
+<aside class="toc-panel" id="tocPanel">
+  <div class="toc-head"><h3>章节目录</h3><button class="toc-close" id="tocClose">×</button></div>
+  <div class="toc-group"><div class="toc-group-title">封面</div><a href="#top">◈ 封面 · Cover</a></div>
+  <div class="toc-group"><div class="toc-group-title">01 个人职业画像</div><a href="#s1-1">1.1 双层实践身份</a><a href="#s1-2">1.2 从实操到育人</a><a href="#s1-3">1.3 未来工作哲学</a><a href="#s1-4">1.4 价值观与社会责任</a></div>
+  <div class="toc-group"><div class="toc-group-title">02 前沿科技剖析</div><a href="#s2-1">2.1 历史坐标</a><a href="#s2-2">2.2 行业案例：高校就业辅导</a><a href="#s2-3">2.3 就业准备度悖论</a><a href="#s2-4">2.4 全球化与人口结构</a><a href="#s2-5">2.5 多模态①技能雷达图</a><a href="#s2-6">2.6 多模态②需求条形图</a><a href="#s2-7">2.7 多模态③岗位净变化图</a><a href="#s2-8">2.8 多模态④过时率折线图</a><a href="#s2-9">2.9 多模态⑤工作流重构图</a></div>
+  <div class="toc-group"><div class="toc-group-title">03 员工福祉设计</div><a href="#s3-1">3.1 心理与协作痛点</a><a href="#s3-2">3.2 设计思维五步法</a><a href="#s3-3">3.3 共生成长舱</a><a href="#s3-4">3.4 物理与虚拟环境</a><a href="#s3-5">3.5 可行性与管理思维</a></div>
+  <div class="toc-group"><div class="toc-group-title">04 反思与路线图</div><a href="#s4-1">4.1 结构化反思模型</a><a href="#s4-2">4.2 理论透镜：信心从何而来</a><a href="#s4-3">4.3 认知转折与心智迭代</a><a href="#s4-4">4.4 关键张力：研究就业却不就业</a><a href="#s4-5">4.5 1–2年进修路线图</a></div>
+  <div class="toc-group"><div class="toc-group-title">05 学术规范</div><a href="#s5-1">5.1 生成式AI使用声明</a><a href="#s5-2">5.2 参考文献与归档</a></div>
+</aside>
+
+<script>
+  /* TOC */
+  const panel=document.getElementById('tocPanel'),overlay=document.getElementById('tocOverlay');
+  const openToc=()=>{panel.classList.add('open');overlay.classList.add('open')};
+  const closeToc=()=>{panel.classList.remove('open');overlay.classList.remove('open')};
+  document.getElementById('tocOpen').addEventListener('click',openToc);
+  document.getElementById('tocFab').addEventListener('click',openToc);
+  document.getElementById('tocClose').addEventListener('click',closeToc);
+  overlay.addEventListener('click',closeToc);
+  document.querySelectorAll('.toc-panel a').forEach(a=>a.addEventListener('click',closeToc));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeToc()});
+  document.getElementById('enterBtn').addEventListener('click',()=>document.getElementById('profile').scrollIntoView({behavior:'smooth'}));
+
+  /* progress + highlights */
+  const bar=document.getElementById('progress');
+  const navLinks=[...document.querySelectorAll('.navlinks a')];
+  const sections=[...document.querySelectorAll('section[id]')];
+  const tocLinks=[...document.querySelectorAll('.toc-panel a')];
+  const subTargets=[...document.querySelectorAll('.sub-title[id],.monologue[id]')];
+  const reveals=[...document.querySelectorAll('.reveal')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.1});
+  reveals.forEach(r=>io.observe(r));
+  function onScroll(){
+    const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+    let curSec='';sections.forEach(s=>{if(h.scrollTop>=s.offsetTop-130)curSec=s.id});
+    navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+curSec));
+    let curSub='';subTargets.forEach(t=>{if(h.scrollTop>=t.getBoundingClientRect().top+h.scrollTop-150)curSub=t.id});
+    tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+curSub));
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* animated bars */
+  const barObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar-fill').forEach(f=>f.style.width=f.dataset.w+'%');barObs.unobserve(e.target)}}),{threshold:.3});
+  const bw=document.getElementById('bars');if(bw)barObs.observe(bw);
+
+  /* radar */
+  const labels=['AI 工具运用','数据分析','协作沟通','设计思维','进修规划','心理韧性'];
+  const now=[50,60,60,60,50,50],target=[90,90,100,90,100,100];
+  const cx=180,cy=160,R=110,N=labels.length;
+  const ang=i=>-Math.PI/2+i*2*Math.PI/N;
+  const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/100,cy+Math.sin(ang(i))*R*v/100];
+  const svg=document.getElementById('radar'),NS='http://www.w3.org/2000/svg';
+  function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+  function poly(vals,color,fill){const p=el('polygon',{points:vals.map((v,i)=>pt(i,v).join(',')).join(' '),fill:fill,stroke:color,'stroke-width':2,'stroke-linejoin':'round'});p.dataset.series=color;return p}
+  (function build(){
+    [20,40,60,80,100].forEach(lv=>svg.appendChild(el('polygon',{points:Array.from({length:N},(_,i)=>pt(i,lv).join(',')).join(' '),fill:'none',stroke:'#E4E0D5','stroke-width':1})));
+    for(let i=0;i<N;i++){const[x,y]=pt(i,100);svg.appendChild(el('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#E4E0D5','stroke-width':1}));const[lx,ly]=pt(i,122);const t=el('text',{x:lx,y:ly,'text-anchor':'middle','dominant-baseline':'middle','font-size':'10.5',fill:'#4A4F4B'});t.textContent=labels[i];svg.appendChild(t)}
+    svg.appendChild(poly(target,'#B4863F','rgba(180,134,63,.18)'));
+    svg.appendChild(poly(now,'#243B53','rgba(36,59,83,.22)'));
+    now.forEach((v,i)=>{const[x,y]=pt(i,v);svg.appendChild(el('circle',{cx:x,cy:y,r:3,fill:'#243B53'}))});
+    target.forEach((v,i)=>{const[x,y]=pt(i,v);svg.appendChild(el('circle',{cx:x,cy:y,r:3,fill:'#B4863F'}))});
+  })();
+  document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    const v=b.dataset.view;
+    [...svg.querySelectorAll('polygon[data-series]')].forEach(p=>{const isT=p.dataset.series==='#B4863F';p.style.opacity=(v==='both'||(v==='target'&&isT)||(v==='now'&&!isT))?1:.06});
+    [...svg.querySelectorAll('circle')].forEach((c,idx)=>{const isT=idx>=N;c.style.opacity=(v==='both'||(v==='target'&&isT)||(v==='now'&&!isT))?1:0});
+  }));
+
+  /* copy link */
+  document.querySelectorAll('.sub-title .hash').forEach(h=>h.addEventListener('click',e=>{
+    e.preventDefault();const url=location.href.split('#')[0]+h.getAttribute('href');
+    const done=()=>{const o=h.textContent;h.textContent='✓';setTimeout(()=>h.textContent=o,1200)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>{location.hash=h.getAttribute('href')})}else{location.hash=h.getAttribute('href');done()}
+  }));
+</script>
+</body>
+</html>
